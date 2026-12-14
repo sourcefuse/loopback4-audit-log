@@ -1,3 +1,144 @@
+## Release [v11.0.0](https://github.com/sourcefuse/loopback4-audit-log/compare/v10.0.2..v11.0.0) December 14, 2026
+Welcome to the December 14, 2026 release of loopback4-audit-log. There are many updates in this version that we hope you will like, the key highlights include:
+
+  - [](https://github.com/sourcefuse/loopback4-audit-log/issues/179) :- [chore(deps)!: compile with typescript 7 and support node 26 ](https://github.com/sourcefuse/loopback4-audit-log/commit/c18e551164d2046f542f6a1d32c57b5c4bf12557) was commited on December 2, 2026 by [Piyush Singh Gaur](mailto:piyush.singh@sourcefuse.com)
+    
+      - * chore(deps): compile with typescript 7 and support node 26
+      
+      - - Move dev tooling to @loopback/build 13, @loopback/eslint-config 17 and
+      
+      -  @loopback/testlab 9
+      
+      - - Pin @types/node to 22 and typescript-eslint to ~8.72.2 (8.73+ peers on
+      
+      -  the @typescript/native 7.1 dev builds and breaks npm ls)
+      
+      - - Compile with @typescript/native (npm:typescript@~7.0.2) for lb-tsc; alias
+      
+      -  typescript to npm:@typescript/typescript6@~6.0.2 for eslint
+      
+      - - Ignore src/release_notes/**/*.js in .eslintrc.js
+      
+      - - Set engines to &#34;22 || 24 || 26&#34; and add Node 26 to the CI matrix
+      
+      -  ([22, 24, 26])
+      
+      - - Runtime @loopback/* packages stay on LoopBack 7 (core 7, boot 8,
+      
+      -  repository 8, rest 15), so LoopBack 7 consumers keep installing cleanly
+      
+      - GH-179
+      
+      - BREAKING CHANGE: Yes
+      
+      - * fix(deps): bump cross-spawn to 7.1.2 for cve-2026-137199
+      
+      - - Trivy flagged cross-spawn 7.0.6 as CRITICAL (CVE-2026-137199, command
+      
+      -  injection on Windows when spawning batch files); fixed in 7.1.0
+      
+      - - Lockfile-only update; every parent (@loopback/build, nyc, execa via
+      
+      -  @commitlint/cli) asks for ^7, so no package.json change
+      
+      - GH-179
+      
+  
+  - [](https://github.com/sourcefuse/loopback4-audit-log/issues/Refs 177) :- [fix(deps): clear 37 trivy findings in the lockfile ](https://github.com/sourcefuse/loopback4-audit-log/commit/af1c9c3c7d1e57302fa78f55897dd15e76347ea6) was commited on November 20, 2026 by [Piyush Singh Gaur](mailto:piyush.singh@sourcefuse.com)
+    
+      - * fix(deps): clear 37 trivy findings in the lockfile
+      
+      - - Update in-range transitive deps with npm@10 update --package-lock-only:
+      
+      -  fast-uri 3.1.9, handlebars 4.7.10, proxy-addr 2.0.8, js-yaml 4.3.2
+      
+      -  (3.15.2 for the 3.x copy), msgpack5 6.1.0, undici 6.29.1, body-parser
+      
+      -  1.20.9 (2.4.0 for the 2.x copy), moment 2.31.0, brace-expansion 1.1.22,
+      
+      -  2.1.8 and 5.0.13.
+      
+      - - Add selector overrides in package.json for the fixes that an in-range
+      
+      -  update cannot reach:
+      
+      -  - qs@&gt;=6.15 &lt;6.16 to ^6.16.1
+      
+      -  - minimatch@&gt;=10 to ^11.0.1 (major 10 to 11)
+      
+      -  - glob@&gt;=13 to ^14.0.2 (major 13 to 14)
+      
+      -  - uuid@&gt;=8 &lt;9 to ^11.1.1 (major 8 to 11)
+      
+      - - Selectors leave other majors alone: minimatch 3.x, 5.x and 9.x users,
+      
+      -  glob 7.x, 10.x and 11.x copies (commitizen), uuid 9.x, 13.x and 14.x.
+      
+      - - glob 14 adds @isaacs/nonrecursive-glob-match, path-scurry 3.0.0 and a
+      
+      -  nested lru-cache 11.5.3 to the lock.
+      
+      - - Existing overrides (axios, git-release-notes, undici) are unchanged.
+      
+      - - Verified: npm test passes (47 tests, same names as master) and trivy
+      
+      -  reports no MEDIUM, HIGH or CRITICAL findings on package-lock.json.
+      
+      - Refs GH-177
+      
+      - * fix(deps): widen the glob override to cover glob 11
+      
+      - - The minimatch@&gt;=10 selector also reached the glob 11.1.0 copy under
+      
+      -  @sourceloop/core. glob 11 with minimatch 11 matches no files, so
+      
+      -  CoreModelBooter&#39;s glob.sync found no component files.
+      
+      - - Widen the selector from glob@&gt;=13 to glob@&gt;=11, so that copy dedupes to
+      
+      -  the root glob 14.0.6. commitizen keeps glob 7.2.3 and mocha keeps 10.5.0.
+      
+      - - The lockfile only loses entries: glob 11.1.0, path-scurry 2.0.2 and its
+      
+      -  lru-cache, jackspeak and @isaacs/cliui.
+      
+      - - Verified: npm@10 ci and npm ls are clean, glob.sync finds
+      
+      -  dist/component.js again, npm test passes 47 tests, and prod trivy stays at 0.
+      
+      - Refs GH-177
+      
+  
+  - [](https://github.com/sourcefuse/loopback4-audit-log/issues/175) :- [fix(ci-cd): bump github actions to node 24 runtimes ](https://github.com/sourcefuse/loopback4-audit-log/commit/0ab721c5642d932aa00483f469e70b95d380b398) was commited on August 19, 2026 by [Piyush Singh Gaur](mailto:piyush.singh@sourcefuse.com)
+    
+      - Clears the &#34;Node.js 20 is deprecated&#34; GitHub Actions annotation by moving every
+      
+      - first-party action to a major that declares using: node24.
+      
+      - - bump actions/checkout from v4 to v5 in audit.yml, main.yml, release.yml,
+      
+      -  sync-docs.yaml and trivy.yaml
+      
+      - - bump actions/setup-node from v4 to v5 in audit.yml, main.yml and release.yml
+      
+      - - bump node-version from 22.x to 24.x in audit.yml
+      
+      - - bump node-version from &#39;22&#39; to &#39;24&#39; in release.yml
+      
+      - - drop the stale &#34;UPDATED to v4&#34; comment on the release.yml setup-node step
+      
+      - - leave the main.yml test matrix at [22, 24]; it already covers node 24 and
+      
+      -  dropping 22 would reduce coverage
+      
+      - - leave the SHA-pinned aquasecurity/trivy-action step untouched
+      
+      - GH-175
+      
+  
+Clink on the above links to understand the changes in detail.
+  ___
+
 ## Release [v10.0.2](https://github.com/sourcefuse/loopback4-audit-log/compare/v10.0.1..v10.0.2) August 16, 2026
 Welcome to the August 16, 2026 release of loopback4-audit-log. There are many updates in this version that we hope you will like, the key highlights include:
 
