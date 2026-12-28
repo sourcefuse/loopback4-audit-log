@@ -1,3 +1,12 @@
+## Release [v11.1.0](https://github.com/sourcefuse/loopback4-audit-log/compare/v11.0.0..v11.1.0) December 28, 2026
+Welcome to the December 28, 2026 release of loopback4-audit-log. There are many updates in this version that we hope you will like, the key highlights include:
+
+  - [](https://github.com/sourcefuse/loopback4-audit-log/issues/) :- [feat(deps): accept loopback 8 and @sourceloop/core 22 ](https://github.com/sourcefuse/loopback4-audit-log/commit/9bca334d9f6b63369bf4a9d91c7285b14ded3b15) was commited on December 28, 2026 by [Shubham Goel](mailto:77316187+shubhamgoel1997@users.noreply.github.com)
+    
+  
+Clink on the above links to understand the changes in detail.
+  ___
+
 ## Release [v11.0.0](https://github.com/sourcefuse/loopback4-audit-log/compare/v10.0.2..v11.0.0) December 14, 2026
 Welcome to the December 14, 2026 release of loopback4-audit-log. There are many updates in this version that we hope you will like, the key highlights include:
 
